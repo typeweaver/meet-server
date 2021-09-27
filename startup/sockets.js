@@ -1,5 +1,9 @@
 module.exports = function (server) {
-    const io = require("socket.io")(server);
+    const io = require("socket.io")(server, {
+        cors: {
+            origin: "*"
+        }
+    });
 
     io.on("connection", socket => {
         socket.on("join-room", (roomId, userId) => {
