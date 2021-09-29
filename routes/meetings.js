@@ -1,9 +1,10 @@
 const express = require("express");
 const router = express.Router();
-const {v4: uuid4} = require("uuid");
+const {Meeting} = require("../models/Meeting");
 
-router.get("/", (req, res) => {
-    res.send({meetingId: uuid4()})
+router.get("/", async (req, res) => {
+    const meeting = await Meeting.create({});
+    res.send(meeting);
 });
 
 module.exports = router;
