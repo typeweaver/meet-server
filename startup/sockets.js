@@ -6,7 +6,7 @@ module.exports = function (server) {
     });
 
     io.on("connection", socket => {
-        socket.on("join-room", (roomId, userId) => {
+        socket.on("join-room", ({roomId, userId}) => {
             socket.join(roomId);
             socket.to(roomId).emit("user-joined", userId);
 
